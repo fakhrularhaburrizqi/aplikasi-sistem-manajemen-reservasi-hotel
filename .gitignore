@@ -1,2 +1,14 @@
 __pycache__/
 *.pyc
+
+.venv/
+database/*.db
+__pycache__/
+
+.venv/
+database/*.db
+__pycache__/
+
+.venv/
+database/*.db
+__pycache__/
