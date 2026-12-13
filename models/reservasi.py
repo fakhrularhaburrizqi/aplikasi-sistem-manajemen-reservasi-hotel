@@ -6,6 +6,19 @@ from models.detail_reservasi import DetailReservasi
 STATUS_TERSEDIA = "Tersedia"
 STATUS_TERISI = "Terisi"
 
+STATUS_BOOKED = "Booked"
+STATUS_CHECKED_IN = "Checked-In"
+STATUS_CHECKED_OUT = "Checked-Out"
+STATUS_DIBATALKAN = "Dibatalkan"
+
+STATUS_AKTIF = (STATUS_BOOKED, STATUS_CHECKED_IN)
+SEMUA_STATUS_RESERVASI = (
+    STATUS_BOOKED,
+    STATUS_CHECKED_IN,
+    STATUS_CHECKED_OUT,
+    STATUS_DIBATALKAN,
+)
+
 
 class ReservasiError(Exception):
     """Exception dasar untuk semua kesalahan pada Reservasi."""
