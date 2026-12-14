@@ -10,15 +10,12 @@ class KamarController:
 
     def tambah_kamar(self, nomor_kamar: str, tipe_kamar: str, harga: float, status: str = "Tersedia") -> KamarDB:
         """Memvalidasi input lewat Class Kamar lalu menyimpannya ke database."""
-        # 1. Validasi OOP (memicu ValueError jika harga <= 0)
         kamar_obj = Kamar(nomor_kamar=nomor_kamar, tipe_kamar=tipe_kamar, harga=harga, status=status)
 
-        # 2. Cek duplikasi nomor kamar di database
         existing = self.db.query(KamarDB).filter(KamarDB.nomor_kamar == kamar_obj.nomor_kamar).first()
         if existing:
             raise KamarSudahAdaError(f"Kamar dengan nomor '{kamar_obj.nomor_kamar}' sudah terdaftar di sistem!")
 
-        # 3. Simpan ke database
         kamar_db = KamarDB(
             nomor_kamar=kamar_obj.nomor_kamar,
             tipe_kamar=kamar_obj.tipe_kamar,
@@ -114,7 +111,6 @@ class KamarController:
                 f"(status: {reservasi_aktif.status})!"
             )
 
-        # Hapus mentah agar riwayat detail reservasi lama tetap tersimpan di database
         self.db.execute(
             KamarDB.__table__.delete().where(KamarDB.nomor_kamar == kamar_db.nomor_kamar)
         )
